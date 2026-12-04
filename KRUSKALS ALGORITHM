@@ -1,0 +1,60 @@
+def find(parent, i):
+    if parent[i] != i:
+        parent[i] = find(parent, parent[i])
+    return parent[i]
+
+def union(parent, rank, x, y):
+    xroot = find(parent, x)
+    yroot = find(parent, y)
+
+    if rank[xroot] < rank[yroot]:
+        parent[xroot] = yroot
+
+    elif rank[xroot] > rank[yroot]:
+        parent[yroot] = xroot
+
+    else:
+        parent[yroot] = xroot
+        rank[xroot] += 1
+
+def kruskal(edges, vertices):
+    edges.sort(key=lambda x: x[2])
+
+    parent = list(range(vertices))
+    rank = [0] * vertices
+
+    total = 0
+    count = 0
+
+    print("Minimum Spanning Tree:")
+
+    for u, v, w in edges:
+        x = find(parent, u)
+        y = find(parent, v)
+
+        if x != y:
+            print(u, "-", v, ":", w)
+            total += w
+            union(parent, rank, x, y)
+            count += 1
+
+            if count == vertices - 1:
+                break
+
+    if count != vertices - 1:
+        print("Graph is disconnected")
+        return
+
+    print("Total Cost:", total)
+
+edges = [
+    (0, 1, 2),
+    (0, 3, 6),
+    (1, 2, 3),
+    (1, 3, 8),
+    (1, 4, 5),
+    (2, 4, 7),
+    (3, 4, 9)
+]
+
+kruskal(edges, 5)
