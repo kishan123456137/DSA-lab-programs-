@@ -1,0 +1,60 @@
+class KStacks:
+    def __init__(self, n, k):
+        self.n = n
+        self.k = k
+        self.arr = [0] * n
+        self.top = [-1] * k
+        self.next = list(range(1, n)) + [-1]
+        self.free = 0
+
+    def push(self, item, sn):
+        if self.free == -1:
+            print("Stack Overflow")
+            return
+
+        i = self.free
+        self.free = self.next[i]
+
+        self.next[i] = self.top[sn]
+        self.top[sn] = i
+        self.arr[i] = item
+
+    def pop(self, sn):
+        if self.top[sn] == -1:
+            print("Stack Underflow")
+            return
+
+        i = self.top[sn]
+        self.top[sn] = self.next[i]
+
+        self.next[i] = self.free
+        self.free = i
+
+        return self.arr[i]
+
+    def display(self, sn):
+        i = self.top[sn]
+
+        print("Stack", sn + 1, ":", end=" ")
+
+        while i != -1:
+            print(self.arr[i], end=" ")
+            i = self.next[i]
+
+        print()
+
+s = KStacks(10, 3)
+
+s.push(10, 0)
+s.push(20, 0)
+s.push(30, 1)
+s.push(40, 1)
+s.push(50, 2)
+
+s.display(0)
+s.display(1)
+s.display(2)
+
+print("Popped:", s.pop(0))
+
+s.display(0)
